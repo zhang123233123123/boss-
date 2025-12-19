@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BOSS职位采集器</title>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: sans-serif; width: 280px; padding: 10px; }
+    h3 { margin-top: 0; }
+    button { width: 100%; padding: 10px; margin-top: 5px; cursor: pointer; border: none; border-radius: 4px; }
+    #status { margin-top: 10px; font-weight: bold; }
+    #clearData { background-color: #f44336; color: white; }
+    #startScraping { background-color: #4CAF50; color: white; }
+    #pauseResume { background-color: #ff9800; color: white; }
+    #previewData { background-color: #2196F3; color: white; }
+    #downloadData { background-color: #4CAF50; color: white; }
+    #progress { 
+      width: 100%; 
+      height: 20px; 
+      background-color: #f0f0f0; 
+      border-radius: 10px; 
+      margin: 10px 0; 
+      overflow: hidden;
+      display: none;
+    }
+    #progress-bar { 
+      height: 100%; 
+      background-color: #4CAF50; 
+      width: 0%; 
+      transition: width 0.3s;
+      border-radius: 10px;
+    }
+    #progress-text { 
+      text-align: center; 
+      font-size: 12px; 
+      color: #666; 
+    }
+  </style>
+</head>
+<body>
+  <h3>BOSS直聘职位采集器</h3>
+  <div>
+    <label for="pages">要爬取的页数:</label>
+    <input type="number" id="pages" value="3" min="1" style="width: 50px;">
+  </div>
+  <button id="startScraping">开始采集</button>
+  <div id="progress">
+    <div id="progress-bar"></div>
+  </div>
+  <div id="progress-text"></div>
+  <button id="testData" style="background-color: #9C27B0; color: white; font-size: 12px;">添加测试数据</button>
+  <button id="downloadData" style="background-color: #4CAF50; color: white;">导出数据</button>
+  <button id="pauseResume" style="display: none;">暂停采集</button>
+  <button id="previewData">数据预览</button>
+  <button id="clearData">清空数据</button>
+  <div id="status">状态: 未开始</div>
+</body>
+<script src="popup.js"></script>
+</html> 

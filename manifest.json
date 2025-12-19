@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "BOSS直聘职位采集器",
+  "version": "1.0",
+  "description": "在BOSS直聘页面上采集职位列表和详情信息。",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "downloads",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.zhipin.com/*"],
+      "js": ["content_script.js"]
+    }
+  ],
+  "host_permissions": [
+    "https://www.zhipin.com/*"
+  ]
+} 
